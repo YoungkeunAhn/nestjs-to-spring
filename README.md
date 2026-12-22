@@ -38,4 +38,5 @@ Spring Boot 4.2.1 · Spring Data JPA · PostgreSQL
 
 ## 글
 
-- [NestJS 개발자가 공부하는 Spring 파헤치기: Bean, DI, AOP](https://github.com/YoungkeunAhn/YoungkeunAhn.github.io/blob/HEAD/_posts/2026-12-19-nestjs-developer-spring-ioc-di-aop.md)
+- [NestJS 개발자가 공부하는 Spring 파헤치기: Bean, DI, AOP](https://youngkeunahn.github.io/posts/nestjs-developer-spring-ioc-di-aop/)
+- [NestJS 개발자의 Spring 파헤치기: User API를 만들며 헷갈린 것들](https://youngkeunahn.github.io/posts/nestjs-developer-spring-user-api/) — 질문 1~5
