@@ -1,0 +1,41 @@
+# nestjs-to-spring
+
+NestJS 개발자가 Spring을 공부하면서 헷갈린 것을 **질문 하나, 테스트 하나**로 남기는 저장소입니다.
+코드를 다 읽을 필요 없이, 아래 표에서 궁금한 질문의 테스트만 열어 보면 됩니다.
+
+## 질문과 답
+
+| # | 질문 | 확인한 답 | 테스트 |
+|---|---|---|---|
+| 1 | 테이블 이름을 왜 `users`로 지었나? | `user`는 PostgreSQL 예약어라 `create table user`가 구문 오류로 실패한다 | [Q1](src/test/java/com/example/study/Q1ReservedWordTest.java) |
+| 2 | `UserRepository`에 구현이 없는데 왜 동작하나? | Spring이 실행 중에 프록시를 만든다. 메서드 이름에 오타가 있으면 호출 전에 실패한다 | [Q2](src/test/java/com/example/study/Q2EmptyRepositoryTest.java) |
+| 3 | `readOnly = true` 클래스에서 쓰기 메서드의 `@Transactional`을 빼먹으면? | **예외 없이 UUID까지 돌아오는데 저장은 안 된다** | [Q3](src/test/java/com/example/study/Q3ReadOnlyTransactionTest.java) |
+| 4 | Bean은 어떻게 등록되나? | 내가 만든 클래스는 `@Service`로 자동, 가져다 쓰는 클래스는 `@Bean`으로 직접 | [Q4](src/test/java/com/example/study/Q4BeanRegistrationTest.java) |
+| 5 | 세션은 언제 만들어지나? | `HttpSession`을 파라미터로 받으면 **로그인에 실패해도** 생긴다. `getSession(false)`는 만들지 않는다 | [Q5](src/test/java/com/example/study/Q5SessionTest.java) |
+| 6 | LAZY와 EAGER는 쿼리가 몇 번 나가나? | 항목 3건 기준 LAZY는 1번, 연관 엔티티를 읽으면 4번. `@ManyToOne` 기본값(EAGER)은 안 읽어도 4번. `join fetch`는 1번 | [Q6](src/test/java/com/example/study/Q6LazyLoadingTest.java) |
+
+## NestJS로 치면
+
+| NestJS | Spring | 이 저장소에서 |
+|---|---|---|
+| `providers: [UserService]` | `@Service` | [UserService](src/main/java/com/example/study/user/UserService.java) |
+| `providers: [{ provide, useFactory }]` | `@Configuration` + `@Bean` | [PasswordConfig](src/main/java/com/example/study/global/config/PasswordConfig.java) |
+| TypeORM `Repository<User>` | `JpaRepository<User, UUID>` | [UserRepository](src/main/java/com/example/study/user/UserRepository.java) |
+| class DTO + `class-validator` | `record` + `@Valid` | [SignUpRequest](src/main/java/com/example/study/user/dto/SignUpRequest.java) |
+| Exception Filter | `@RestControllerAdvice` | [GlobalExceptionHandler](src/main/java/com/example/study/global/exception/GlobalExceptionHandler.java) |
+| `req.session` | `HttpSession` | [UserController](src/main/java/com/example/study/user/UserController.java) |
+
+## 실행
+
+Java 21만 있으면 됩니다. 테스트용 PostgreSQL은 테스트가 직접 띄웁니다.
+
+```bash
+./gradlew test
+./gradlew test --tests '*Q3*'   # 질문 하나만
+```
+
+Spring Boot 4.2.1 · Spring Data JPA · PostgreSQL
+
+## 글
+
+- [NestJS 개발자가 공부하는 Spring 파헤치기: Bean, DI, AOP](https://github.com/YoungkeunAhn/YoungkeunAhn.github.io/blob/HEAD/_posts/2026-12-19-nestjs-developer-spring-ioc-di-aop.md)
