@@ -13,6 +13,8 @@ NestJS 개발자가 Spring을 공부하면서 헷갈린 것을 **질문 하나, 
 | 4 | Bean은 어떻게 등록되나? | 내가 만든 클래스는 `@Service`로 자동, 가져다 쓰는 클래스는 `@Bean`으로 직접 | [Q4](src/test/java/com/example/study/Q4BeanRegistrationTest.java) |
 | 5 | 세션은 언제 만들어지나? | `HttpSession`을 파라미터로 받으면 **로그인에 실패해도** 생긴다. `getSession(false)`는 만들지 않는다 | [Q5](src/test/java/com/example/study/Q5SessionTest.java) |
 | 6 | LAZY와 EAGER는 쿼리가 몇 번 나가나? | 항목 3건 기준 LAZY는 1번, 연관 엔티티를 읽으면 4번. `@ManyToOne` 기본값(EAGER)은 안 읽어도 4번. `join fetch`는 1번 | [Q6](src/test/java/com/example/study/Q6LazyLoadingTest.java) |
+| 7 | 주문 3건(항목 6개)을 조회하면 쿼리가 몇 번 나가나? | `findAll()`은 10번, `join fetch`는 1번. **Hibernate 7.4부터는 컬렉션 `join fetch`에 페이징을 걸어도 DB에서 자른다** | [Q7](src/test/java/com/example/study/Q7OrderListTest.java) |
+| 8 | 조회 코드를 바꾸지 않고 N+1을 줄이려면? | `default_batch_fetch_size`를 켜면 10번이 3번이 된다 | [Q8](src/test/java/com/example/study/Q8BatchFetchTest.java) |
 
 ## NestJS로 치면
 

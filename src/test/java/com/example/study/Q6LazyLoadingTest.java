@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class Q6LazyLoadingTest extends PostgresTest {
 
-    @Entity(name = "Product")
+    @Entity(name = "SampleProduct")
     static class Product {
         @Id @GeneratedValue Long id;
         String name = "keyboard";
